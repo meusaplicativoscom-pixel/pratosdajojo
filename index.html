@@ -1320,67 +1320,77 @@ atualizarTotais();
 #btnInstall:hover {
   transform: scale(1.05);
 }
-</style>
-
-<button id="btnInstall">📲 Instalar App</button>
-
 <script>
+
+// ===== INSTALAÇÃO PWA =====
+
 let deferredPrompt;
 
 const btnInstall = document.getElementById("btnInstall");
 
-// Verifica se já está instalado
-function isAppInstalled() {
+function verificarInstalacao() {
+
   return window.matchMedia('(display-mode: standalone)').matches
     || window.navigator.standalone === true;
+
 }
 
-// Se não estiver instalado
-if (!isAppInstalled()) {
+if (!verificarInstalacao()) {
 
-  window.addEventListener("beforeinstallprompt", (e) => {
+  window.addEventListener("beforeinstallprompt", event => {
 
-    e.preventDefault();
+    event.preventDefault();
 
-    deferredPrompt = e;
+    deferredPrompt = event;
 
     btnInstall.style.display = "block";
+
   });
 
 }
 
-// Clique no botão
 btnInstall.addEventListener("click", async () => {
 
-  if (!deferredPrompt) return;
+  if (!deferredPrompt) {
+
+    alert("A instalação ainda não está disponível neste navegador.");
+
+    return;
+
+  }
 
   deferredPrompt.prompt();
 
-  const { outcome } = await deferredPrompt.userChoice;
+  const resultado = await deferredPrompt.userChoice;
 
-  console.log("Resultado:", outcome);
+  console.log(resultado.outcome);
 
   deferredPrompt = null;
 
   btnInstall.style.display = "none";
+
 });
 
-// Quando instalar
 window.addEventListener("appinstalled", () => {
 
-  console.log("PWA instalado");
-
   btnInstall.style.display = "none";
+
 });
 
-// Registrar Service Worker
+// ===== SERVICE WORKER =====
+
 if ("serviceWorker" in navigator) {
 
-  navigator.serviceWorker.register("./service-worker.js")
-    .then(() => console.log("SW registrado"))
-    .catch((err) => console.log("Erro SW:", err));
+  window.addEventListener("load", () => {
+
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("PWA funcionando!"))
+      .catch(erro => console.error("Erro PWA:", erro));
+
+  });
 
 }
+
 </script>
 </body>
 </html>
