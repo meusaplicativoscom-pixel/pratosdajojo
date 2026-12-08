@@ -1,13 +1,15 @@
+
 {
+  "id": "./",
   "name": "Pratos da Jojo",
   "short_name": "Pratos Jojo",
   "description": "Cardápio online Pratos da Jojo",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "orientation": "portrait",
   "icons": [
     {
       "src": "https://i.imgur.com/yJxReO0.jpeg",
