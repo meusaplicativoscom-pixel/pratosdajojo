@@ -1,4 +1,5 @@
-const CACHE_NAME = "pratos-jojo-v1";
+
+const CACHE_NAME = "pratos-jojo-v2";
 
 const ARQUIVOS = [
   "./",
@@ -6,27 +7,30 @@ const ARQUIVOS = [
   "./manifest.json"
 ];
 
+// Instalação e armazenamento dos arquivos
 self.addEventListener("install", event => {
 
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ARQUIVOS);
-    })
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(ARQUIVOS))
   );
 
   self.skipWaiting();
 
 });
 
+// Ativação e limpeza de caches antigos
 self.addEventListener("activate", event => {
 
   event.waitUntil(
-    caches.keys().then(keys => {
+    caches.keys().then(chaves => {
+
       return Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+        chaves
+          .filter(chave => chave !== CACHE_NAME)
+          .map(chave => caches.delete(chave))
       );
+
     })
   );
 
@@ -34,16 +38,50 @@ self.addEventListener("activate", event => {
 
 });
 
+// Funcionamento offline
 self.addEventListener("fetch", event => {
 
   if (event.request.method !== "GET") return;
 
-  event.respondWith(
-    caches.match(event.request).then(cached => {
+  const url = new URL(event.request.url);
 
-      return cached || fetch(event.request);
+  // Não intercepta outros sites
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+
+    caches.match(event.request).then(resposta => {
+
+      if (resposta) return resposta;
+
+      return fetch(event.request).then(resposta => {
+
+        if (
+          !resposta ||
+          resposta.status !== 200 ||
+          resposta.type !== "basic"
+        ) {
+          return resposta;
+        }
+
+        const copia = resposta.clone();
+
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, copia);
+        });
+
+        return resposta;
+
+      }).catch(() => {
+
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html");
+        }
+
+      });
 
     })
+
   );
 
 });
