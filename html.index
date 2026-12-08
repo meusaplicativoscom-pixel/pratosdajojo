@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#000000">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratos da Jojo</title>
+
+<style>
+
+/* ===== COMPARTILHAMENTO ===== */
+#shareBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  opacity: 0.85;
+  z-index: 1000;
+}
+
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+/* ===== BOAS-VINDAS ===== */
+
+#welcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+#welcome img {
+  width: 70%;
+  max-width: 400px;
+  margin-bottom: 40px;
+}
+
+#welcome button {
+  background: #ff9900;
+  color: #000;
+  border: none;
+  padding: 15px 30px;
+  margin: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 70%;
+  max-width: 250px;
+}
+
+/* ===== FORMULÁRIOS ===== */
+.formulario {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  background: #111;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.formulario input {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 80%;
+  max-width: 400px;
+  font-size: 16px;
+}
+
+.formulario button {
+  margin-top: 20px;
+  background: #ff9900;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== CARDÁPIO ===== */
+#menu {
+  display: none;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 10px;
+}
+
+/* ===== TOPO ===== */
+.topo {
+  text-align: center;
+  padding: 20px 10px;
+  background: #000;
+  border-bottom: 3px solid #ff9900;
+}
+
+.logo {
+  width: 25%;
+  max-width: 120px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  border: 3px solid #ff9900;
+}
+
+.topo h1 {
+  font-size: 24px;
+  margin: 10px 0;
+  color: #fff;
+}
+
+.faixa {
+  display: inline-block;
+  background: #ff9900;
+  color: #000;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* ===== BOTÕES DAS CATEGORIAS ===== */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 15px 5px;
+}
+
+.categoria {
+  background: #292929;
+  color: white;
+  border: 2px solid #ff9900;
+  padding: 16px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.categoria.ativa {
+  background: #ff9900;
+  color: #000;
+}
+
+/* ===== PAINÉIS ===== */
+.painel-categoria {
+  display: none;
+}
+
+.painel-categoria.ativo {
+  display: block;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #1c1c1c;
+  margin: 15px 0;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.titulo {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #ff9900;
+  border-left: 5px solid #ff9900;
+  padding-left: 10px;
+}
+
+/* ===== ITEM ===== */
+.item {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item div.info {
+  flex: 1;
+}
+
+.item h2 {
+  font-size: 16px;
+  margin: 0 0 5px 0;
+}
+
+.preco {
+  color: #ff9900;
+  font-weight: bold;
+}
+
+.controle-quantidade {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.controle-quantidade button {
+  background: #ff9900;
+  border: none;
+  color: #000;
+  padding: 5px 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.controle-quantidade input {
+  width: 50px;
+  text-align: center;
+  border-radius: 5px;
+  border: none;
+  background: #333;
+  color: #fff;
+}
+
+/* ===== SUBTOTAL ===== */
+.subtotal {
+  color: #ff0000;
+  font-size: 14px;
+  margin-top: 5px;
+  text-align: right;
+  font-weight: bold;
+}
+
+/* ===== IMAGEM ===== */
+.imagem {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.imagem img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+}
+
+/* ===== BOTÃO PEDIR ===== */
+.botao {
+  display: block;
+  text-align: center;
+  background: #ff9900;
+  color: #000;
+  padding: 15px;
+  margin: 25px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  width: calc(100% - 40px);
+}
+
+/* ===== TOTAL ===== */
+.total-geral {
+  text-align: right;
+  font-size: 18px;
+  color: #ff0000;
+  font-weight: bold;
+  margin: 20px;
+}
+
+/* ===== TELEFONE ===== */
+.telefone {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* ===== INSTALAR ===== */
+#btnInstall {
+  display: none;
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 15px auto;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ===== RESPONSIVO ===== */
+@media(min-width: 768px) {
+  .item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .controle-quantidade input {
+    width: 60px;
+  }
+
+  .topo h1 {
+    font-size: 28px;
+  }
+
+  .titulo {
+    font-size: 22px;
+  }
+
+  .categorias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 480px) {
+  #welcome button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .topo h1 {
+    font-size: 20px;
+  }
+
+  .titulo {
+    font-size: 18px;
+  }
+
+  .botao {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .controle-quantidade button {
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== TELA DE BOAS-VINDAS ===== -->
+<div id="welcome">
+
+  <img src="https://i.imgur.com/yJxReO0.jpeg" alt="Logo">
+
+  <button id="btnDelivery">Delivery</button>
+
+  <button id="btnComerLocal">Comer no Local</button>
+
+</div>
+
+<!-- ===== FORMULÁRIO DELIVERY ===== -->
+<div class="formulario" id="formDelivery">
+
+  <h2>Informe seu endereço:</h2>
+
+  <input type="text" id="nomeDelivery" placeholder="Nome completo">
+
+  <input type="text" id="bairro" placeholder="Bairro">
+
+  <input type="text" id="rua" placeholder="Rua">
+
+  <input type="text" id="numero" placeholder="Número da casa">
+
+  <button id="btnDeliveryOk">OK</button>
+
+</div>
+
+<!-- ===== FORMULÁRIO LOCAL ===== -->
+<div class="formulario" id="formLocal">
+
+  <h2>Qual é o seu nome?</h2>
+
+  <input type="text" id="nomeLocal" placeholder="Nome">
+
+  <button id="btnLocalOk">OK</button>
+
+</div>
+
+<!-- ===== CARDÁPIO ===== -->
+<div id="menu">
+
+  <div class="topo">
+
+    <img src="https://i.imgur.com/yJxReO0.jpeg" class="logo" alt="Logo">
+
+    <h1>Feito com amor para você!</h1>
+
+    <div class="faixa">PEDE AGORA O TEU LANCHE!</div>
+
+  </div>
+
+  <!-- ===== CATEGORIAS ===== -->
+  <div class="categorias">
+
+    <button class="categoria ativa" data-categoria="pasteis">
+      🥟 PASTÉIS
+    </button>
+
+    <button class="categoria" data-categoria="tapiocas">
+      🫓 TAPIOCAS
+    </button>
+
+    <button class="categoria" data-categoria="sanduiches">
+      🥪 SANDUÍCHE E LANCHES
+    </button>
+
+    <button class="categoria" data-categoria="pratos">
+      🍽️ PRATOS
+    </button>
+
+    <button class="categoria" data-categoria="sucos">
+      🧃 SUCOS
+    </button>
+
+    <button class="categoria" data-categoria="refrigerantes">
+      🥤 REFRIGERANTES
+    </button>
+
+  </div>
+
+  <!-- ===== PASTÉIS ===== -->
+  <div class="card painel-categoria ativo" id="pasteis">
+
+    <div class="titulo">🥟 PASTÉIS</div>
+
+    
+<div class="item" data-nome="Pastel de carne" data-preco="11.00">
+  <div class="info">
+    <h2>Pastel de carne <span class="preco">R$11,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Pastel de pizza" data-preco="9.00">
+  <div class="info">
+    <h2>Pastel de pizza <span class="preco">R$9,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Pastel carne moída" data-preco="9.00">
+  <div class="info">
+    <h2>Pastel carne moída <span class="preco">R$9,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Pastel frango" data-preco="9.00">
+  <div class="info">
+    <h2>Pastel frango <span class="preco">R$9,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== TAPIOCAS ===== -->
+  <div class="card painel-categoria" id="tapiocas">
+
+    <div class="titulo">🫓 TAPIOCAS</div>
+
+    
+<div class="item" data-nome="Tapioca de carne moída" data-preco="8.00">
+  <div class="info">
+    <h2>Tapioca de carne moída <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Tapioca de frango" data-preco="8.00">
+  <div class="info">
+    <h2>Tapioca de frango <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Tapioca de ovos" data-preco="7.00">
+  <div class="info">
+    <h2>Tapioca de ovos <span class="preco">R$7,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== SANDUÍCHES E LANCHES ===== -->
+  <div class="card painel-categoria" id="sanduiches">
+
+    <div class="titulo">🥪 SANDUÍCHE E LANCHES</div>
+
+   
+<div class="item" data-nome="Cachorro-quente" data-preco="6.00">
+  <div class="info">
+    <h2>Cachorro-quente <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Filé com fritas" data-preco="20.00">
+  <div class="info">
+    <h2>Filé com fritas <span class="preco">R$20,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Batatinha frita" data-preco="12.00">
+  <div class="info">
+    <h2>Batatinha frita <span class="preco">R$12,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== PRATOS ===== -->
+  <div class="card painel-categoria" id="pratos">
+
+    <div class="titulo">🍽️ PRATOS</div>
+
+    
+<div class="item" data-nome="Panqueca com arroz" data-preco="12.00">
+  <div class="info">
+    <h2>Panqueca com arroz <span class="preco">R$12,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Carne de sol com macaxeira" data-preco="20.00">
+  <div class="info">
+    <h2>Carne de sol com macaxeira <span class="preco">R$20,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Carne de sol com cuscuz" data-preco="20.00">
+  <div class="info">
+    <h2>Carne de sol com cuscuz <span class="preco">R$20,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Macaxeira com guisado" data-preco="15.00">
+  <div class="info">
+    <h2>Macaxeira com guisado <span class="preco">R$15,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Cuscuz com guisado" data-preco="15.00">
+  <div class="info">
+    <h2>Cuscuz com guisado <span class="preco">R$15,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== SUCOS ===== -->
+  <div class="card painel-categoria" id="sucos">
+
+    <div class="titulo">🧃 SUCOS</div>
+
+    
+<div class="item" data-nome="Suco de maracujá na água" data-preco="6.00">
+  <div class="info">
+    <h2>Suco de maracujá na água <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de maracujá no leite" data-preco="8.00">
+  <div class="info">
+    <h2>Suco de maracujá no leite <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de cajá na água" data-preco="6.00">
+  <div class="info">
+    <h2>Suco de cajá na água <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de cajá no leite" data-preco="8.00">
+  <div class="info">
+    <h2>Suco de cajá no leite <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de uva na água" data-preco="6.00">
+  <div class="info">
+    <h2>Suco de uva na água <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de uva no leite" data-preco="8.00">
+  <div class="info">
+    <h2>Suco de uva no leite <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de morango na água" data-preco="6.00">
+  <div class="info">
+    <h2>Suco de morango na água <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de morango no leite" data-preco="8.00">
+  <div class="info">
+    <h2>Suco de morango no leite <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de acerola na água" data-preco="6.00">
+  <div class="info">
+    <h2>Suco de acerola na água <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Suco de acerola no leite" data-preco="8.00">
+  <div class="info">
+    <h2>Suco de acerola no leite <span class="preco">R$8,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== REFRIGERANTES ===== -->
+  <div class="card painel-categoria" id="refrigerantes">
+
+    <div class="titulo">🥤 REFRIGERANTES</div>
+
+    
+<div class="titulo">🥤 REFRIGERANTE 1 LITRO</div>
+
+<div class="item" data-nome="Coca-Cola 1 litro" data-preco="12.00">
+  <div class="info">
+    <h2>Coca-Cola 1 litro <span class="preco">R$12,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Guaraná 1 litro" data-preco="10.00">
+  <div class="info">
+    <h2>Guaraná 1 litro <span class="preco">R$10,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Pepsi 1 litro" data-preco="10.00">
+  <div class="info">
+    <h2>Pepsi 1 litro <span class="preco">R$10,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="titulo">🥤 REFRIGERANTE EM LATA</div>
+
+<div class="item" data-nome="Guaraná lata" data-preco="6.00">
+  <div class="info">
+    <h2>Guaraná lata <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Coca-Cola lata" data-preco="6.00">
+  <div class="info">
+    <h2>Coca-Cola lata <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Fanta uva lata" data-preco="6.00">
+  <div class="info">
+    <h2>Fanta uva lata <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+<div class="item" data-nome="Fanta laranja lata" data-preco="6.00">
+  <div class="info">
+    <h2>Fanta laranja lata <span class="preco">R$6,00</span></h2>
+    <div class="subtotal">Subtotal: R$0,00</div>
+  </div>
+  <div class="controle-quantidade">
+    <button class="menos">-</button>
+    <input type="number" class="quantidade" min="0" value="0">
+    <button class="mais">+</button>
+  </div>
+</div>
+
+  </div>
+
+  <!-- ===== TOTAL ===== -->
+  <div class="total-geral">Total: R$0,00</div>
+
+  <!-- ===== PEDIDO WHATSAPP ===== -->
+  <button class="botao" id="btnPedir">
+    📲 PEDIR PELO WHATSAPP
+  </button>
+
+  <div class="telefone">(84) 98719-2624</div>
+
+  <button id="btnInstall">📲 Instalar App</button>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+// ===== VARIÁVEIS =====
+
+let cliente = {
+  tipo: '',
+  nome: '',
+  endereco: {}
+};
+
+const welcome = document.getElementById('welcome');
+const formDelivery = document.getElementById('formDelivery');
+const formLocal = document.getElementById('formLocal');
+const menu = document.getElementById('menu');
+
+// ===== BOTÕES INICIAIS =====
+
+document.getElementById('btnDelivery').addEventListener('click', () => {
+
+  cliente.tipo = 'Delivery';
+
+  welcome.style.display = 'none';
+
+  formDelivery.style.display = 'flex';
+
+});
+
+document.getElementById('btnComerLocal').addEventListener('click', () => {
+
+  cliente.tipo = 'Local';
+
+  welcome.style.display = 'none';
+
+  formLocal.style.display = 'flex';
+
+});
+
+// ===== FORMULÁRIO DELIVERY =====
+
+document.getElementById('btnDeliveryOk').addEventListener('click', () => {
+
+  cliente.nome = document.getElementById('nomeDelivery').value;
+
+  cliente.endereco.bairro = document.getElementById('bairro').value;
+
+  cliente.endereco.rua = document.getElementById('rua').value;
+
+  cliente.endereco.numero = document.getElementById('numero').value;
+
+  if (
+    !cliente.nome ||
+    !cliente.endereco.bairro ||
+    !cliente.endereco.rua ||
+    !cliente.endereco.numero
+  ) {
+
+    alert('Preencha todos os campos!');
+
+    return;
+
+  }
+
+  formDelivery.style.display = 'none';
+
+  menu.style.display = 'block';
+
+});
+
+// ===== FORMULÁRIO LOCAL =====
+
+document.getElementById('btnLocalOk').addEventListener('click', () => {
+
+  cliente.nome = document.getElementById('nomeLocal').value;
+
+  if (!cliente.nome) {
+
+    alert('Preencha seu nome!');
+
+    return;
+
+  }
+
+  formLocal.style.display = 'none';
+
+  menu.style.display = 'block';
+
+});
+
+// ===== TROCAR CATEGORIAS =====
+
+const botoesCategoria = document.querySelectorAll('.categoria');
+
+const paineisCategoria = document.querySelectorAll('.painel-categoria');
+
+botoesCategoria.forEach(botao => {
+
+  botao.addEventListener('click', () => {
+
+    const categoria = botao.dataset.categoria;
+
+    botoesCategoria.forEach(b => {
+
+      b.classList.remove('ativa');
+
+    });
+
+    paineisCategoria.forEach(painel => {
+
+      painel.classList.remove('ativo');
+
+    });
+
+    botao.classList.add('ativa');
+
+    document.getElementById(categoria).classList.add('ativo');
+
+  });
+
+});
+
+// ===== CARDÁPIO E QUANTIDADES =====
+
+function atualizarTotais() {
+
+  let totalGeral = 0;
+
+  document.querySelectorAll('.item').forEach(item => {
+
+    const preco = parseFloat(item.dataset.preco);
+
+    const quantidade = parseInt(
+      item.querySelector('.quantidade').value
+    ) || 0;
+
+    const subtotal = preco * quantidade;
+
+    item.querySelector('.subtotal').textContent =
+      `Subtotal: R$${subtotal.toFixed(2).replace('.', ',')}`;
+
+    totalGeral += subtotal;
+
+  });
+
+  document.querySelector('.total-geral').textContent =
+    `Total: R$${totalGeral.toFixed(2).replace('.', ',')}`;
+
+}
+
+// ===== CONFIGURAR BOTÕES + E - =====
+
+function configurarProdutos() {
+
+  document.querySelectorAll('.item').forEach(item => {
+
+    const btnMais = item.querySelector('.mais');
+
+    const btnMenos = item.querySelector('.menos');
+
+    const input = item.querySelector('.quantidade');
+
+    btnMais.addEventListener('click', () => {
+
+      input.value = (parseInt(input.value) || 0) + 1;
+
+      atualizarTotais();
+
+    });
+
+    btnMenos.addEventListener('click', () => {
+
+      if ((parseInt(input.value) || 0) > 0) {
+
+        input.value = parseInt(input.value) - 1;
+
+        atualizarTotais();
+
+      }
+
+    });
+
+    input.addEventListener('input', () => {
+
+      if (input.value < 0) input.value = 0;
+
+      atualizarTotais();
+
+    });
+
+  });
+
+}
+
+configurarProdutos();
+
+// ===== PEDIDO PELO WHATSAPP =====
+
+document.getElementById('btnPedir').addEventListener('click', function() {
+
+  let mensagem = `🍔 *NOVO PEDIDO*\n\n`;
+
+  mensagem += `👤 *Cliente*\n`;
+
+  mensagem += `Nome: ${cliente.nome}\n`;
+
+  if (cliente.tipo === 'Delivery') {
+
+    mensagem += `Bairro: ${cliente.endereco.bairro}\n`;
+
+    mensagem += `Rua: ${cliente.endereco.rua}\n`;
+
+    mensagem += `Número: ${cliente.endereco.numero}\n`;
+
+  } else {
+
+    mensagem += `Tipo: *Comer no local*\n`;
+
+  }
+
+  mensagem += `\n🛒 *Pedido*\n`;
+
+  let total = 0;
+
+  const categorias = [
+
+    {id: 'pasteis', nome: '🥟 Pastéis'},
+
+    {id: 'tapiocas', nome: '🫓 Tapiocas'},
+
+    {id: 'sanduiches', nome: '🥪 Sanduíches e Lanches'},
+
+    {id: 'pratos', nome: '🍽️ Pratos'},
+
+    {id: 'sucos', nome: '🧃 Sucos'},
+
+    {id: 'refrigerantes', nome: '🥤 Refrigerantes'}
+
+  ];
+
+  categorias.forEach(categoria => {
+
+    let produtos = '';
+
+    document.querySelectorAll(`#${categoria.id} .item`).forEach(item => {
+
+      const nomeItem = item.dataset.nome;
+
+      const preco = parseFloat(item.dataset.preco);
+
+      const quantidade = parseInt(
+        item.querySelector('.quantidade').value
+      ) || 0;
+
+      if (quantidade > 0) {
+
+        const subtotal = preco * quantidade;
+
+        produtos +=
+          `- ${nomeItem} (R$${preco.toFixed(2).replace('.', ',')}) x ${quantidade}\n`;
+
+        total += subtotal;
+
+      }
+
+    });
+
+    if (produtos) {
+
+      mensagem += `\n${categoria.nome}\n${produtos}`;
+
+    }
+
+  });
+
+  if (total === 0) {
+
+    alert('Escolha pelo menos um item antes de pedir!');
+
+    return;
+
+  }
+
+  mensagem +=
+    `\n💰 *Total: R$${total.toFixed(2).replace('.', ',')}*`;
+
+  const telefone = "5584987192624";
+
+  const url =
+    `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+
+  window.open(url, '_blank');
+
+});
+
+// ===== COMPARTILHAR =====
+
+const btn = document.getElementById('shareBtn');
+
+const url = "https://meusaplicativoscom-pixel.github.io/marujo/";
+
+btn.addEventListener('click', async () => {
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+
+        title: "Confira esse site!",
+
+        url: url
+
+      });
+
+    } catch (err) {
+
+      console.log("Erro ao compartilhar:", err);
+
+    }
+
+  } else {
+
+    try {
+
+      await navigator.clipboard.writeText(url);
+
+      alert("Link copiado!");
+
+    } catch {
+
+      prompt("Copie este link:", url);
+
+    }
+
+  }
+
+});
+
+// ===== INSTALAR APLICATIVO =====
+
+let deferredPrompt;
+
+const btnInstall = document.getElementById("btnInstall");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+
+  e.preventDefault();
+
+  deferredPrompt = e;
+
+  btnInstall.style.display = "block";
+
+});
+
+btnInstall.addEventListener("click", async () => {
+
+  if (deferredPrompt) {
+
+    deferredPrompt.prompt();
+
+    const { outcome } = await deferredPrompt.userChoice;
+
+    console.log("Resultado da instalação:", outcome);
+
+    deferredPrompt = null;
+
+    btnInstall.style.display = "none";
+
+  }
+
+});
+
+// ===== SERVICE WORKER =====
+
+if ("serviceWorker" in navigator) {
+
+  navigator.serviceWorker.register("sw.js");
+
+}
+
+// ===== INICIALIZAR =====
+
+atualizarTotais();
+
+</script>
+
+<!-- ===== BOTÃO COMPARTILHAR ===== -->
+<button id="shareBtn" title="Compartilhar">🔗</button>
+
+</body>
+</html>
