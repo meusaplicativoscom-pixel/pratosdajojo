@@ -1197,51 +1197,6 @@ document.getElementById('btnPedir').addEventListener('click', function() {
 
 });
 
-// ===== COMPARTILHAR =====
-
-const btn = document.getElementById('shareBtn');
-
-const url = "https://meusaplicativoscom-pixel.github.io/pratosdajojo/";
-
-btn.addEventListener('click', async () => {
-
-  if (navigator.share) {
-
-    try {
-
-      await navigator.share({
-
-        title: "Confira esse site!",
-
-        url: url
-
-      });
-
-    } catch (err) {
-
-      console.log("Erro ao compartilhar:", err);
-
-    }
-
-  } else {
-
-    try {
-
-      await navigator.clipboard.writeText(url);
-
-      alert("Link copiado!");
-
-    } catch {
-
-      prompt("Copie este link:", url);
-
-    }
-
-  }
-
-});
-
-// ===== INSTALAR APLICATIVO =====
 
 let deferredPrompt;
 
@@ -1278,7 +1233,6 @@ btnInstall.addEventListener("click", async () => {
 // ===== SERVICE WORKER =====
 
 if ("serviceWorker" in navigator) {
-
   navigator.serviceWorker.register("sw.js");
 
 }
@@ -1287,8 +1241,22 @@ if ("serviceWorker" in navigator) {
 
 atualizarTotais();
 
-</script>
+/* ===== COMPARTILHAR SITE ===== */
 
+const shareBtn = document.getElementById("shareBtn");
+
+shareBtn.onclick = function() {
+
+  const link = "https://meusaplicativoscom-pixel.github.io/pratosdajojo/";
+
+  const mensagem = "🍔 Confira o cardápio Pratos da Jojo!\n\n" + link;
+
+  const whatsapp = "https://api.whatsapp.com/send?text=" + encodeURIComponent(mensagem);
+
+  window.location.href = whatsapp;
+
+};
+</script>
 <!-- ===== BOTÃO COMPARTILHAR ===== -->
 <button id="shareBtn" title="Compartilhar">🔗</button>
 
