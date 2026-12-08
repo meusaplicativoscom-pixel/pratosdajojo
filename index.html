@@ -425,7 +425,7 @@ mensagem+=`\n💰 *Total: R$${dinheiro(total)}*`;
 
 const telefone='5584987192624';
 const url='https://wa.me/'+telefone+'?text='+encodeURIComponent(mensagem);
-window.open(url,'_blank');
+window.location.href = url;
 });
 
 // Compartilhamento
